@@ -1,0 +1,36 @@
+
+version: 2
+
+updates:
+
+  # Dependencias y plugins de Maven
+  - package-ecosystem: "maven"
+    directory: "/"
+
+    schedule:
+      interval: "weekly"
+      day: "monday"
+
+    open-pull-requests-limit: 5
+
+    commit-message:
+      prefix: "chore(deps)"
+
+    reviewers:
+      - "IramAFuyi"
+
+  # Acciones utilizadas en CI
+  - package-ecosystem: "github-actions"
+    directory: "/"
+
+    schedule:
+      interval: "weekly"
+      day: "monday"
+
+    open-pull-requests-limit: 3
+
+    commit-message:
+      prefix: "ci(deps)"
+
+    reviewers:
+      - "IramAFuyi"

@@ -8,6 +8,7 @@
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.0-green)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue)
 ![Tests](https://img.shields.io/badge/tests-46%20passed-brightgreen)
+[![StockFlow CI](https://github.com/IramAFuyi/stockflow-pwa/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/IramAFuyi/stockflow-pwa/actions/workflows/ci.yml)
 
 [Español](README.es.md) | [Live Demo](https://stockflow-pwa-production.up.railway.app/) | [Roadmap](docs/ROADMAP.md)
 
