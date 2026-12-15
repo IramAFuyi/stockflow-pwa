@@ -166,3 +166,67 @@ Un error de dialecto puede ser consecuencia de una conexión fallida, no necesar
 Utilizar pg_dump para generar respaldos y pg_restore para comprobar su recuperación en una base independiente.
 
 Antes de ejecutar migraciones sobre producción debe existir un respaldo recuperable.
+
+## Ejecucion mediante Docker
+
+StockFlow dispone de un Dockerfile multietapa.
+
+La etapa build utiliza Eclipse Temurin JDK 25 y Maven Wrapper
+para compilar el codigo fuente y generar un archivo JAR.
+
+La etapa runtime utiliza Eclipse Temurin JRE 25 y recibe
+unicamente el JAR generado durante la compilacion.
+
+La aplicacion se ejecuta con un usuario sin privilegios
+administrativos.
+
+### Archivos de infraestructura
+
+- Dockerfile: construccion de la imagen.
+- .dockerignore: exclusion de secretos y archivos innecesarios.
+- compose.yaml: configuracion de PostgreSQL.
+- compose.app.yaml: configuracion de Spring Boot.
+
+### Construccion
+
+```powershell
+docker compose -f compose.yaml -f compose.app.yaml build app
+```
+
+### Arranque
+
+```powershell
+docker compose -f compose.yaml -f compose.app.yaml up -d app
+```
+
+### Acceso
+
+http://localhost:8092/
+
+### Consultar estado
+
+```powershell
+docker compose -f compose.yaml -f compose.app.yaml ps
+docker logs --tail 80 stockflow-app
+```
+
+### Detener solamente la aplicacion
+
+```powershell
+docker compose -f compose.yaml -f compose.app.yaml stop app
+```
+
+PostgreSQL conserva sus datos mediante un volumen persistente.
+
+No eliminar el volumen si se requiere conservar el inventario.
+
+### Validacion
+
+Fecha: 15 de diciembre de 2026.
+
+- Construccion inicial exitosa: 205.6 segundos.
+- Conexion JDBC interna mediante postgres:5432.
+- PostgreSQL 16.15.
+- Java 25.0.5.1 dentro del contenedor.
+- Nueve pruebas funcionales aprobadas manualmente.
+
