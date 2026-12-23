@@ -1,0 +1,32 @@
+
+services:
+
+  app:
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: stockflow-app:local
+
+    container_name: stockflow-app
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      PORT: "8091"
+      DB_URL: jdbc:postgresql://postgres:5432/stockflow_db
+      DB_USER: stockflow_user
+      SECURE_COOKIE: "false"
+      THYMELEAF_CACHE: "true"
+      DEMO_DATA: "false"
+
+    ports:
+      - "127.0.0.1:8092:8091"
+
+    depends_on:
+      postgres:
+        condition: service_healthy

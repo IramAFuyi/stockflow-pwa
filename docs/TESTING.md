@@ -101,3 +101,40 @@ Los conteos de las seis tablas coincidieron con la base de datos original.
 - [ ] Auditoría activa en un entorno aislado.
 - [ ] Medición de cobertura de código.
 - [ ] Integración continua mediante GitHub Actions.
+
+## Cobertura de codigo con JaCoCo
+
+Linea base: 14 de diciembre de 2026.
+
+| Metrica | Cubiertas | Total | Cobertura |
+|---|---:|---:|---:|
+| Instrucciones | 1687 | 2866 | 58.9% |
+| Ramas | 94 | 190 | 49.5% |
+| Lineas | 436 | 757 | 57.6% |
+| Metodos | 106 | 184 | 57.6% |
+| Clases alcanzadas | 22 | 37 | 59.5% |
+
+### Cobertura por paquete
+
+| Paquete | Instrucciones | Ramas |
+|---|---:|---:|
+| config | 46% | 38% |
+| controller | 9% | 0% |
+| service | 75% | 61% |
+| model | 77% | 100% |
+| event | 58% | N/A |
+| stockflow | 0% | N/A |
+| dto | 99% | 75% |
+
+### Objetivos
+
+- Incrementar la cobertura de controladores REST.
+- Ampliar las pruebas de reglas de negocio.
+- Validar excepciones y casos limite.
+- Implementar pruebas de integracion con PostgreSQL.
+- Evitar regresiones durante las siguientes etapas.
+
+La cobertura mide la ejecucion del codigo Java.
+No garantiza por si sola la calidad de las pruebas.
+No incluye la cobertura de JavaScript.
+

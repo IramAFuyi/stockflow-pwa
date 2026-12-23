@@ -81,3 +81,24 @@ Nunca deben publicarse respaldos, credenciales o información real de clientes.
 Evitar publicar credenciales o información sensible en issues públicos.
 
 Las vulnerabilidades deben comunicarse de manera privada al responsable del proyecto.
+
+## Gestion automatizada de dependencias
+
+StockFlow utiliza Dependabot para revisar actualizaciones de
+dependencias de Maven y GitHub Actions.
+
+La configuracion se encuentra en .github/dependabot.yml.
+
+Las actualizaciones se revisan semanalmente y se proponen
+mediante Pull Requests.
+
+Antes de integrar una actualizacion se debera:
+
+1. Revisar los cambios de la dependencia.
+2. Verificar la compatibilidad.
+3. Ejecutar el pipeline de integracion continua.
+4. Revisar posibles regresiones.
+5. Aprobar manualmente la integracion.
+
+No se habilita la integracion automatica de dependencias.
+
